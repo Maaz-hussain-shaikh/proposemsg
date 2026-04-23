@@ -57,7 +57,7 @@ const MESSAGES = [
 const SECRET_MESSAGE =
   "Congratulations, you discovered my secret love note ❤️\nI love you more than words can ever explain.";
 
-const LONG_PRESS_MESSAGE = "I can't imagine a future without you in it mehvish. ";
+const LONG_PRESS_MESSAGE = "I can't imagine a future without you in it Rose. ";
 
 const CELEBRATION_MESSAGE = "Uff yarr itni mahobbat itte sare message padh liye 🥺❤️";
 const interval_MESSAGE = "Bahot sare message hai meri jaan abhi to adhe hi hue hai 😆😉";

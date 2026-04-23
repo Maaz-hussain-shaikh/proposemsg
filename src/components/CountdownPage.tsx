@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import FloatingHearts from "@/components/FloatingHearts";
 import StarField from "@/components/StarField";
 
-const TARGET_DATE = new Date("2026-03-23T00:00:00").getTime();
+const TARGET_DATE = new Date("2026-04-24T00:00:00").getTime();
 
 interface TimeLeft {
   days: number;
@@ -92,7 +92,7 @@ const CountdownPage: React.FC<{ onComplete: () => void }> = ({ onComplete }) => 
         </div>
 
         <p className="text-sm text-muted-foreground italic font-body">
-          23 March 2026 • Made with ❤️
+          24 April 2026 • Made with ❤️
         </p>
       </motion.div>
     </div>
