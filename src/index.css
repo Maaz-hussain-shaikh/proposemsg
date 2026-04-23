@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&family=Quicksand:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=League+Spartan:wght@100..900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 340 40% 97%;
+    --foreground: 340 30% 15%;
+
+    --card: 340 30% 95%;
+    --card-foreground: 340 30% 15%;
+
+    --popover: 340 30% 95%;
+    --popover-foreground: 340 30% 15%;
+
+    --primary: 340 75% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 340 30% 90%;
+    --secondary-foreground: 340 30% 25%;
+
+    --muted: 340 20% 92%;
+    --muted-foreground: 340 15% 45%;
+
+    --accent: 40 80% 55%;
+    --accent-foreground: 40 90% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 340 25% 88%;
+    --input: 340 25% 88%;
+    --ring: 340 75% 55%;
+
+    --radius: 0.75rem;
+
+    --romantic-rose: 340 75% 55%;
+    --romantic-blush: 340 60% 85%;
+    --romantic-gold: 40 80% 55%;
+    --romantic-deep: 340 40% 90%;
+    --romantic-glow: 340 80% 70%;
+    --romantic-purple: 280 50% 65%;
+    --romantic-light: 340 50% 96%;
+
+    --font-display: 'Dancing Script', cursive;
+    --font-body: 'Quicksand', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .text-gradient-romantic {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--romantic-rose)), hsl(var(--romantic-gold)));
+  }
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--romantic-gold)), hsl(40 90% 70%));
+  }
+  .bg-romantic-gradient {
+    background: linear-gradient(135deg, hsl(var(--romantic-light)), hsl(var(--romantic-blush) / 0.3), hsl(var(--background)));
+  }
+  .bg-glow-rose {
+    box-shadow: 0 0 60px 20px hsl(var(--romantic-rose) / 0.15);
+  }
+  .bg-glow-gold {
+    box-shadow: 0 0 60px 20px hsl(var(--romantic-gold) / 0.15);
+  }
+  .glow-text {
+    text-shadow: 0 0 20px hsl(var(--romantic-rose) / 0.3), 0 0 40px hsl(var(--romantic-rose) / 0.15);
+  }
+}
+
+/* Floating hearts animation */
+@keyframes float-heart {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+    transform: translateY(90vh) rotate(15deg) scale(1);
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(-15deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes float-sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    filter: brightness(1) drop-shadow(0 0 10px hsl(var(--romantic-rose) / 0.3));
+  }
+  50% {
+    filter: brightness(1.2) drop-shadow(0 0 20px hsl(var(--romantic-rose) / 0.5));
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(15px) rotate(3deg); }
+  75% { transform: translateX(-15px) rotate(-3deg); }
+}
+
+.animate-float-heart {
+  animation: float-heart var(--duration, 8s) var(--delay, 0s) infinite ease-in-out;
+}
+
+.animate-sparkle {
+  animation: float-sparkle var(--duration, 3s) var(--delay, 0s) infinite ease-in-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+.animate-twinkle {
+  animation: twinkle var(--duration, 3s) var(--delay, 0s) infinite ease-in-out;
+}
+
+.animate-sway {
+  animation: sway 4s infinite ease-in-out;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--romantic-rose) / 0.3);
+  border-radius: 4px;
+}
